@@ -10,7 +10,11 @@ import com.mphasis.eventledgerapi.enums.EventType;
 import com.mphasis.eventledgerapi.exceptions.ResourceNotFoundException;
 import com.mphasis.eventledgerapi.repository.EventRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -60,13 +64,16 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public List<EventResponseDTO> getEventsByAccount(String accountId) {
+    public Page<EventResponseDTO> getEventsByAccount(
+            String accountId,
+            int page,
+            int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
 
         return eventRepository
-                .findByAccountIdOrderByEventTimestampAsc(accountId)
-                .stream()
-                .map(this::mapToResponseDTO)
-                .collect(Collectors.toList());
+                .findByAccountIdOrderByEventTimestampAsc(accountId, pageable)
+                .map(this::mapToResponseDTO);
     }
 
     @Override

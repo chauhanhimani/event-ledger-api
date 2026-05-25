@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  event-ledger-api:
+    build: .
+    container_name: event-ledger-api
+    ports:
+      - "8080:8080"
